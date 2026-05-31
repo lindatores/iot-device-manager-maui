@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+        <Color x:Key="Primary">#512BD4</Color>
+        <Color x:Key="PrimaryDark">#2B0B98</Color>
+        <Color x:Key="Secondary">#DA512B</Color>
+        <Color x:Key="SecondaryDark">#982B0B</Color>
+
+        <Color x:Key="LightGray">#F5F5F5</Color>
+        <Color x:Key="MidGray">#E0E0E0</Color>
+        <Color x:Key="DarkGray">#A9A9A9</Color>
+
+        <Color x:Key="Black">#000000</Color>
+        <Color x:Key="White">#FFFFFF</Color>
+
+        <Color x:Key="OnlineColor">#4CAF50</Color> <!-- Green -->
+        <Color x:Key="OfflineColor">#F44336</Color> <!-- Red -->
+        <Color x:Key="ErrorColor">#FFC107</Color> <!-- Amber -->
+
+    </ResourceDictionary>

@@ -1,0 +1,74 @@
+# Visual Studio
+.vs/
+.idea/
+*.suo
+*.user
+*.userprefs
+*.sln.docstates
+
+# Binaries
+[Dd]ebug/
+[Rr]elease/
+[Bb]in/
+[Oo]bj/
+
+# Packages
+*.nupkg
+*.snupkg
+packages/
+/packages/ # NuGet packages
+# End of Packages
+
+# Project files
+*.csproj.user
+*.resharper
+*.g.cs
+*.g.i.cs
+*.designer.cs
+*.resources
+
+# MAUI Specific
+obj/
+bin/
+.maui/
+MauiAppBuilder/
+MauiAppHost/
+Platforms/*/obj/
+Platforms/*/bin/
+
+# Logs
+*.log
+
+# macOS
+.DS_Store
+
+# Unix
+*~
+*.bak
+*.swp
+.project
+.settings
+.externalToolBuilders
+
+# Rider
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# VS Code
+.vscode/
+
+# Test Results
+TestResults/
+*.trx
+*.coverage
+*.runsettings
+
+# Azure DevOps / TeamCity
+*.build-state
+*.cache
+
+# Local data
+*.db
+*.sqlite

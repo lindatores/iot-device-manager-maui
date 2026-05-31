@@ -1,0 +1,17 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                 xmlns:viewModels="clr-namespace:IotDeviceManager.MAUI.ViewModels"
+                 xmlns:views="clr-namespace:IotDeviceManager.MAUI.Views"
+                 x:Class="IotDeviceManager.MAUI.MainPage"
+                 x:DataType="viewModels:MainViewModel"
+                 Title="{Binding PageTitle}">
+
+        <Grid RowDefinitions="Auto, *">
+            <!-- Header or Toolbar -->
+            <Label Grid.Row="0" Text="{Binding PageTitle}" FontSize="Header" HorizontalOptions="Center" VerticalOptions="Center" Margin="0,20,0,10"/>
+
+            <!-- Main Content Area - Initially showing Device List -->
+            <views:DeviceListView Grid.Row="1" />
+        </Grid>
+
+    </ContentPage>

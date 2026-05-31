@@ -1,0 +1,64 @@
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                 xmlns:viewModels="clr-namespace:IotDeviceManager.MAUI.ViewModels"
+                 xmlns:models="clr-namespace:IotDeviceManager.MAUI.Models"
+                 xmlns:local="clr-namespace:IotDeviceManager.MAUI.Helpers"
+                 x:Class="IotDeviceManager.MAUI.Views.DeviceListView"
+                 x:DataType="viewModels:DeviceListViewModel">
+        <ContentView.BindingContext>
+            <viewModels:DeviceListViewModel />
+        </ContentView.BindingContext>
+
+        <Grid RowDefinitions="Auto, Auto, *">
+            <!-- Search Bar -->
+            <SearchBar Grid.Row="0" Placeholder="Search devices..." Text="{Binding SearchText}"
+                       Margin="10" />
+
+            <!-- Refresh Button and Activity Indicator -->
+            <StackLayout Grid.Row="1" Orientation="Horizontal" HorizontalOptions="Center" VerticalOptions="Center" Margin="10,0">
+                <Button Text="Refresh Devices" Command="{Binding LoadDevicesCommand}" />
+                <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Color="Accent" />
+            </StackLayout>
+
+            <!-- Device List -->
+            <CollectionView Grid.Row="2"
+                            ItemsSource="{Binding Devices}"
+                            SelectionMode="Single"
+                            SelectionChangedCommand="{Binding GoToDeviceDetailsCommand}"
+                            SelectionChangedCommandParameter="{Binding Source={RelativeSource Self}, Path=SelectedItem}"
+                            Margin="10">
+                <CollectionView.EmptyView>
+                    <Label Text="No IoT devices found. Please refresh or add new devices."
+                           HorizontalOptions="Center" VerticalOptions="Center" FontSize="Medium" TextColor="Gray" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:IoTDevice">
+                        <Border Padding="15" Margin="0,5" StrokeShape="RoundRectangle 8" Stroke="{StaticResource Gray200}" BackgroundColor="{StaticResource White}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewModels:DeviceListViewModel}}, Path=GoToDeviceDetailsCommand}"
+                                                      CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+                            <Grid ColumnDefinitions="*, Auto, Auto" RowDefinitions="Auto, Auto">
+                                <Label Grid.Column="0" Grid.Row="0" Text="{Binding Name}" FontAttributes="Bold" FontSize="Medium" VerticalOptions="Center" />
+                                <Label Grid.Column="1" Grid.Row="0" Text="{Binding Status}" FontAttributes="Italic" TextColor="{Binding Status, Converter={StaticResource DeviceStatusColorConverter}}" HorizontalOptions="End" VerticalOptions="Center" Margin="10,0,0,0" />
+                                <Label Grid.Column="2" Grid.Row="0" Text=">" FontSize="Medium" TextColor="{StaticResource Gray500}" HorizontalOptions="End" VerticalOptions="Center" Margin="10,0,0,0" />
+
+                                <StackLayout Grid.ColumnSpan="2" Grid.Row="1" Orientation="Horizontal" Spacing="5" Margin="0,5,0,0">
+                                    <Label Text="{Binding Type}" FontAttributes="Italic" TextColor="{StaticResource Gray600}" FontSize="Small" />
+                                    <Label Text="•" TextColor="{StaticResource Gray600}" FontSize="Small" />
+                                    <Label Text="{Binding Location}" TextColor="{StaticResource Gray600}" FontSize="Small" />
+                                </StackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+        
+        <!-- Define a converter for DeviceStatusColor if needed, or inline with Triggers -->
+        <ContentView.Resources>
+            <ResourceDictionary>
+                <local:DeviceStatusColorConverter x:Key="DeviceStatusColorConverter" />
+            </ResourceDictionary>
+        </ContentView.Resources>
+    </ContentView>
